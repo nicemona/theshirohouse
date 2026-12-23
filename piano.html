@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piano Custom · theshirohouse</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{padding-block:32px 60px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-1.5px;margin:0 0 24px}
+.studio{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:start}
+.stage{position:sticky;top:16px;min-width:0}
+canvas,img{display:block;width:100%;border-radius:16px}
+p,small{color:#635d60;font-size:14px}
+.row,.actions,.swatches{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.row{justify-content:space-between;margin-bottom:12px}
+button,select,input,.actions a{font:inherit;color:inherit;border:1px solid #ddd6d9;border-radius:10px;background:white;padding:9px 12px;min-height:44px}
+button:hover,select:hover{border-color:#272325}
+input{width:100%;font-size:20px;letter-spacing:4px;margin:6px 0}
+fieldset{border:0;padding:0;margin:18px 0;min-width:0}
+legend{font-weight:600;margin-bottom:8px}
+.swatches{gap:10px}
+.swatches button{border-radius:50%;width:32px;height:32px;min-height:0;padding:0;border:1px solid #0002}
+[aria-pressed=true]{outline:2px solid #30252a;outline-offset:2px}
+.actions button{background:#242124;color:white}
+.actions a{background:var(--pink);border-color:transparent}
+.actions>*{text-align:center;flex:1;white-space:nowrap}
+#warning{color:#a32d45}
+#save:disabled{opacity:.5}
+details{margin-top:20px}summary{cursor:pointer}img{max-width:420px;margin-top:12px}
+@media(max-width:800px){.studio{display:block}.stage{top:0;background:white;z-index:1;padding-block:8px;margin-bottom:12px}canvas{max-height:32vh;object-fit:contain}.actions{font-size:14px}header .brand{font-size:20px}header>a:last-child{font-size:13px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">theshirohouse<span>®</span></a><a href="./#paino-custom">← กลับหน้าร้าน</a></header>
+<main>
+<span class="coming-label">PRE-ORDER</span>
+<h1>Piano Custom</h1>
+<div class="studio">
+<div class="stage"><canvas width="1200" height="700" id="art" role="img" aria-label="ตัวอย่างเปียโน"></canvas></div>
+<div>
+<div class="row"><label for="count">จำนวนปุ่มตัวอักษร</label><select id="count"></select></div>
+<label for="word">ข้อความบนปุ่ม</label>
+<input id="word" value="L♥VE" autocomplete="off" spellcheck="false" maxlength="80">
+<small>หนึ่งตัวต่อปุ่ม เว้นวรรคเพื่อเว้นปุ่มว่าง</small>
+<div class="row"><div id="symbols" class="actions"></div><button id="clear">ล้างข้อความ</button></div>
+<div id="colors"></div>
+<div class="row"><label for="target">ปรับสีปุ่มและตัวอักษร</label><select id="target"></select></div>
+<div id="keys"></div>
+<p id="warning" role="alert"></p>
+<div class="actions"><button id="save">บันทึกรูป PNG ↓</button><a href="https://line.me/R/ti/p/%40theshirohouse" target="_blank" rel="noopener noreferrer">เปิด LINE ร้าน ↗</a></div>
+<p id="status" role="status">บันทึกแล้วแนบรูปในแชต LINE @theshirohouse เพื่อสั่งจอง</p>
+<img hidden id="result" style="display:none" alt="ภาพแบบสำหรับบันทึก">
+<p><b>ใช้เวลาผลิตประมาณ 7–10 วัน</b> ขึ้นอยู่กับจำนวนออเดอร์ในช่วงนั้น สีในภาพเป็นตัวอย่าง กรุณายืนยันแบบ สี และคิวผลิตกับร้านทาง LINE อีกครั้งก่อนสั่งพิมพ์</p>
+<details><summary>ดูตัวอย่างสินค้าจริง</summary><img src="assets/piano.jpg" loading="lazy" alt="คลิกเกอร์เปียโนหลายขนาดและแบบตัวอักษร"></details>
+</div></div></main>
+<script src="piano.js"></script></body></html>
