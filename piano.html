@@ -29,6 +29,9 @@ legend{font-weight:600;margin-bottom:8px}
 #save:disabled{opacity:.5}
 details{margin-top:20px}summary{cursor:pointer}img{max-width:420px;margin-top:12px}
 @media(max-width:800px){.studio{display:block}.stage{top:0;background:white;z-index:1;padding-block:8px;margin-bottom:12px}canvas{max-height:32vh;object-fit:contain}.actions{font-size:14px}header .brand{font-size:20px}header>a:last-child{font-size:13px}}
+.picker{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:6px 0 12px}
+.picker button{display:grid;place-items:center;padding:0;min-width:0;background:#fcf8f9;font-weight:600}
+.picker button:hover{background:var(--pink)}
 </style>
 </head>
 <body>
@@ -43,7 +46,10 @@ details{margin-top:20px}summary{cursor:pointer}img{max-width:420px;margin-top:12
 <label for="word">ข้อความบนปุ่ม</label>
 <input id="word" value="L♥VE" autocomplete="off" spellcheck="false" maxlength="80">
 <small>หนึ่งตัวต่อปุ่ม เว้นวรรคเพื่อเว้นปุ่มว่าง</small>
-<div class="row"><div id="symbols" class="actions"></div><button id="clear">ล้างข้อความ</button></div>
+<div class="row"><b>สัญลักษณ์</b><button id="clear">ล้างข้อความ</button></div>
+<div class="picker" id="symbols"></div>
+<details><summary>เลือกตัวอักษร A–Z และตัวเลข 0–9</summary>
+<div class="picker" id="alphabet"></div><div class="picker" id="digits"></div></details>
 <div id="colors"></div>
 <div class="row"><label for="target">ปรับสีปุ่มและตัวอักษร</label><select id="target"></select></div>
 <div id="keys"></div>
@@ -54,4 +60,4 @@ details{margin-top:20px}summary{cursor:pointer}img{max-width:420px;margin-top:12
 <p><b>ใช้เวลาผลิตประมาณ 7–10 วัน</b> ขึ้นอยู่กับจำนวนออเดอร์ในช่วงนั้น สีในภาพเป็นตัวอย่าง กรุณายืนยันแบบ สี และคิวผลิตกับร้านทาง LINE อีกครั้งก่อนสั่งพิมพ์</p>
 <details><summary>ดูตัวอย่างสินค้าจริง</summary><img src="assets/piano.jpg" loading="lazy" alt="คลิกเกอร์เปียโนหลายขนาดและแบบตัวอักษร"></details>
 </div></div></main>
-<script src="piano.js"></script></body></html>
+<script src="piano.js?v=2"></script></body></html>

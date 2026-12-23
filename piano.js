@@ -1,3 +1,44 @@
+const icons = new Map([
+  ['♥',['หัวใจ','M12 22 2 12C-3 4 6-2 12 5C18-2 27 4 22 12Z']],
+  ['★',['ดาว','M12 1 15.5 8 23 9 17.5 14.5 19 22 12 18 5 22 6.5 14.5 1 9 8.5 8Z']],
+  ['♫',['โน้ตคู่','M6 5 21 2V17a4 3.5 0 1 1-2-3V7L8 9V19a4 3.5 0 1 1-2-3Z']],
+  ['♪',['โน้ตเดี่ยว','M11 1H13C14 6 23 6 18 15Q18 10 13 10V18a5 4 0 1 1-2-3.2Z']],
+  ['🐾',['อุ้งเท้า','M5 16Q12 4 19 16Q24 24 12 21Q0 24 5 16M1 10a2.4 3.3 0 1 0 4.8 0a2.4 3.3 0 1 0-4.8 0M6 6a2.5 3.7 0 1 0 5 0a2.5 3.7 0 1 0-5 0M13 6a2.5 3.7 0 1 0 5 0a2.5 3.7 0 1 0-5 0M18.2 10a2.4 3.3 0 1 0 4.8 0a2.4 3.3 0 1 0-4.8 0']],
+  ['👍',['ยกนิ้ว','M1 10H6V22H1ZM8 10Q13 6 13 1Q18 0 16 9H21Q24 9 23 13L21 20Q21 22 18 22H8Z']],
+  ['☻',['หน้ายิ้ม','M1 12a11 11 0 1 0 22 0a11 11 0 1 0-22 0M6 9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M15 9a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0M6 14H18Q12 23 6 14']],
+  ['⚡',['สายฟ้า','M8 1H18L14 9H21L6 24 10 14H4Z']],
+  ['✿',['ดอกไม้','M8 5C8-1 16-1 16 5C23 2 26 11 20 13C26 19 18 25 13 20C9 26 1 22 4 15C-3 13 0 4 8 5M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0']],
+  ['∞',['อินฟินิตี้']],['☾',['จันทร์เสี้ยว','M10 1A11 11 0 1 0 23 15A10 10 0 0 1 10 1']],
+  ['☀',['ดวงอาทิตย์','M12 0 14 6 21 3 18 10 24 12 18 14 21 21 14 18 12 24 10 18 3 21 6 14 0 12 6 10 3 3 10 6Z']],
+  ['&',['แอมเพอร์แซนด์']],['#',['แฮช']]
+]);
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ', digits='0123456789';
+function drawGlyph(value,x,color,width){
+  const path=icons.get(value)?.[1];
+  if(!path) return text(value,x,380,82,color,width);
+  ctx.save();
+  ctx.translate(x-32,348);
+  ctx.scale(64/24,64/24);
+  ctx.fillStyle=color;
+  ctx.fill(new Path2D(path),'evenodd');
+  ctx.restore();
+}
+function watermark(width){
+  ctx.save();
+  ctx.translate(600,290);
+  ctx.rotate(-0.16);
+  ctx.globalAlpha=.37;
+  const size=Math.min(91,(width+40)/7.6);
+  ctx.font='bold '+size+'px "DM Sans",sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.lineWidth=size*.055;
+  ctx.strokeStyle='#342431';
+  ctx.fillStyle='white';
+  ctx.strokeText('theshirohouse®',0,0,width+40);
+  ctx.fillText('theshirohouse®',0,0,width+40);
+  ctx.restore();
+}
 const el = id => document.getElementById(id);
 const canvas = el('art'), ctx = canvas.getContext('2d'), word = el('word');
 const palette = {
@@ -61,7 +102,7 @@ function text(value,x,y,size,color='#393137',width=1100){
 function draw(exporting=false){
   const chars=letters(), shown=chars.slice(0,count);
   const conflict=shown.some((v,i)=>v.trim() && caps[i]===ink[i]);
-  el('warning').textContent=chars.length>count?'ข้อความเกิน '+(chars.length-count)+' ปุ่ม กรุณาลดข้อความหรือเพิ่มจำนวนปุ่ม':conflict?'กรุณาเลือกสีตัวอักษรให้ต่างจากสีปุ่ม':'';
+  el('warning').textContent=chars.some(c=>!icons.has(c) && !(alphabet+digits+' ').includes(c))?'กรุณาเลือก A–Z, 0–9 หรือสัญลักษณ์ที่มีให้เท่านั้น':chars.length>count?'ข้อความเกิน '+(chars.length-count)+' ปุ่ม กรุณาลดข้อความหรือเพิ่มจำนวนปุ่ม':conflict?'กรุณาเลือกสีตัวอักษรให้ต่างจากสีปุ่ม':'';
   el('save').disabled=!!el('warning').textContent;
   if(!exporting){
     el('result').style.display='none';
@@ -82,7 +123,7 @@ function draw(exporting=false){
     box(left+2,161,step-4,292,16,palette[caps[i]]);
     box(left+2,161,step-4,292,16,'#32152225');
     box(left+2,161,step-4,278,16,palette[caps[i]]);
-    text(shown[i]||'',left+step/2,380,82,palette[ink[i]],step-17);
+    drawGlyph(shown[i]||'',left+step/2,palette[ink[i]],step-17);
     if(i && !(count===7 && i===3)){
       const width=step*.63;
       box(left-width/2-4,151,width+8,174,20,'#231b22');
@@ -93,28 +134,46 @@ function draw(exporting=false){
     }
   }
   text('กรอบสี'+frame+'     /     คีย์บนสี'+upper,600,563,34);
-  text('theshirohouse®',600,641,44,'#725a668f');
+  watermark(w);
   if(exporting){
     box(0,700,1200,canvas.height-700,0,'#fff');
     text('ลำดับจากซ้าย     /     ตัวอักษร     /     สีปุ่ม     /     สีตัวอักษร',600,752,32);
     for(let i=0;i<count;i++){
       const y=820+i*58;
       if(i%2===0) box(90,y-28,1020,56,10,'#faf6f6');
-      [i+1,shown[i]?.trim()||'ว่าง',caps[i],shown[i]?.trim()?ink[i]:'–'].forEach((v,j)=>text(v,220+j*250,y,32,'#352c30',210));
+      [i+1,icons.get(shown[i])?.[0]||shown[i]?.trim()||'ว่าง',caps[i],shown[i]?.trim()?ink[i]:'–'].forEach((v,j)=>text(v,220+j*250,y,32,'#352c30',210));
     }
   }
 }
 for(let n=2;n<=8;n++) el('count').add(new Option(n+' ปุ่ม',n,false,n===count));
 el('count').onchange=e=>{count=Number(e.target.value);targets();keyColors();draw();};
 el('target').onchange=keyColors;
-word.oninput=()=>draw();
-word.onfocus=()=>word.select();
-el('clear').onclick=()=>{word.value='';word.focus();draw();};
-for(const symbol of ['♥','★','♪']){
-  const b=document.createElement('button');
-  b.textContent=symbol;
-  b.onclick=()=>{word.setRangeText(symbol,word.selectionStart,word.selectionEnd,'end');draw();};
-  el('symbols').append(b);
+let demo=true;
+word.oninput=()=>{
+  demo=false;
+  const caret=word.selectionStart;
+  word.value=word.value.replace(/[a-z]/g,c=>c.toUpperCase());
+  word.setSelectionRange(caret,caret);
+  draw();
+};
+word.onfocus=()=>{if(demo) word.select();};
+el('clear').onclick=()=>{demo=false;word.value='';draw();};
+for(const [id,items] of [['symbols',icons.keys()],['digits',digits],['alphabet',alphabet]]){
+  for(const symbol of items){
+    const b=document.createElement('button');
+    const [name,path]=icons.get(symbol)||[symbol];
+    b.title=name;
+    b.setAttribute('aria-label',name);
+    if(path) b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path fill="currentColor" fill-rule="evenodd" d="'+path+'"/></svg>';
+    else b.textContent=symbol;
+    b.onclick=()=>{
+      if(demo) word.select();
+      demo=false;
+      word.setRangeText(symbol,word.selectionStart,word.selectionEnd,'end');
+      draw();
+    };
+    el(id).append(b);
+  }
 }
 el('save').onclick=()=>{
   canvas.height=840+count*58;
