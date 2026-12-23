@@ -33,7 +33,16 @@ details{margin-top:20px}summary{cursor:pointer}img{max-width:420px;margin-top:12
 .picker button{display:grid;place-items:center;padding:0;min-width:0;background:#fcf8f9;font-weight:600}
 .picker button:hover{background:var(--pink)}
 </style>
-</head>
+<style>
+.key-photo{display:block;position:relative;container-type:inline-size}
+.key-photo img,.key-options img{width:100%;height:auto;max-width:none;display:block;margin:0;border-radius:6px}
+.key-photo:after{content:"theshirohouse®";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-9deg);font:bold 9cqw Arial,sans-serif;color:#ffffff75;-webkit-text-stroke:.25cqw #34243155;pointer-events:none}
+.key-options{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px}
+.key-options button{border:0;background:none;padding:0;cursor:pointer;border-radius:5px}
+.key-options button[aria-pressed=true]{outline:2px solid #352530;outline-offset:1px}
+.contact .key-gallery{width:min(100%,320px);margin-bottom:12px}
+details .key-gallery{margin-top:12px}
+</style></head>
 <body>
 <header><a class="brand" href="./">theshirohouse<span>®</span></a><a href="./#paino-custom">← กลับหน้าร้าน</a></header>
 <main>
@@ -58,6 +67,17 @@ details{margin-top:20px}summary{cursor:pointer}img{max-width:420px;margin-top:12
 <p id="status" role="status">บันทึกแล้วแนบรูปในแชต LINE @theshirohouse เพื่อสั่งจอง</p>
 <img hidden id="result" style="display:none" alt="ภาพแบบสำหรับบันทึก">
 <p><b>ใช้เวลาผลิตประมาณ 7–10 วัน</b> ขึ้นอยู่กับจำนวนออเดอร์ในช่วงนั้น สีในภาพเป็นตัวอย่าง กรุณายืนยันแบบ สี และคิวผลิตกับร้านทาง LINE อีกครั้งก่อนสั่งพิมพ์</p>
-<details><summary>ดูตัวอย่างสินค้าจริง</summary><img src="assets/piano.jpg" loading="lazy" alt="คลิกเกอร์เปียโนหลายขนาดและแบบตัวอักษร"></details>
+<details><summary>ดูตัวอย่างสินค้าจริง</summary><div class="key-gallery"><div class="key-photo"><img src="assets/keys/cat.webp" width="1050" height="700" loading="lazy" alt="เปียโน CAT"></div><div class="key-options"><button type="button" aria-pressed="true"><img src="assets/keys/cat.webp" width="1050" height="700" loading="lazy" alt="เปียโน CAT"></button><button type="button" aria-pressed="false"><img src="assets/keys/hi.webp" width="1050" height="700" loading="lazy" alt="เปียโน HI"></button><button type="button" aria-pressed="false"><img src="assets/keys/rock.webp" width="1050" height="700" loading="lazy" alt="เปียโน ROCK"></button><button type="button" aria-pressed="false"><img src="assets/keys/piano.webp" width="1050" height="700" loading="lazy" alt="เปียโน PIANO"></button><button type="button" aria-pressed="false"><img src="assets/keys/love.webp" width="1050" height="700" loading="lazy" alt="เปียโน LOVE"></button><button type="button" aria-pressed="false"><img src="assets/keys/maria.webp" width="1050" height="700" loading="lazy" alt="เปียโน MARIA"></button></div></div></details>
 </div></div></main>
-<script src="piano.js?v=3"></script></body></html>
+<script src="piano.js?v=3"></script><script>
+document.querySelectorAll('.key-gallery').forEach(gallery=>{
+ const photo=gallery.querySelector('.key-photo img');
+ const choices=gallery.querySelectorAll('button');
+ choices.forEach(button=>button.addEventListener('click',()=>{
+  const image=button.querySelector('img');
+  photo.src=image.src;
+  photo.alt=image.alt;
+  choices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
+ }));
+});
+</script></body></html>
